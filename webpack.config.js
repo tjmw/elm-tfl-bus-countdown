@@ -1,15 +1,17 @@
-var webpack = require("webpack");
-var CopyWebpackPlugin = require('copy-webpack-plugin');
-var dotenv = require('dotenv').config();
+const path = require("path");
+const webpack = require("webpack");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
+require("dotenv").config();
 
-module.exports = {
-  context: __dirname + "/src",
+module.exports = (env, argv) => ({
+  context: path.resolve(__dirname, "src"),
   entry: {
     app: ["./index.js"],
   },
   output: {
     filename: "[name].js",
-    path: __dirname + "/dist",
+    path: path.resolve(__dirname, "dist"),
+    clean: true,
   },
   module: {
     rules: [
@@ -17,26 +19,18 @@ module.exports = {
         test: /\.js$/,
         exclude: /node_modules/,
         loader: "babel-loader",
-        options: {
-          presets: ["@babel/preset-env"],
-        },
       },
       {
         test: /\.html$/,
-        loader: "file-loader?name=[name].[ext]",
+        type: "asset/resource",
+        generator: { filename: "[name][ext]" },
       },
       {
-        test:    /\.elm$/,
+        test: /\.elm$/,
         exclude: [/elm-stuff/, /node_modules/],
-        loader:  'elm-webpack-loader',
-      },
-      {
-        test: /\.woff(2)?(\?v=[0-9]\.[0-9]\.[0-9])?$/,
-        loader: 'url-loader?limit=10000&mimetype=application/font-woff',
-      },
-      {
-        test: /\.(ttf|eot|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
-        loader: 'file-loader',
+        loader: "elm-webpack-loader",
+        // Main.elm uses Debug, which --optimize rejects
+        options: { optimize: false },
       },
     ],
 
@@ -47,13 +41,18 @@ module.exports = {
       $: "jquery",
       jQuery: "jquery",
       "window.$": "jquery",
-      "window.jQuery": "jquery"
+      "window.jQuery": "jquery",
     }),
-    new CopyWebpackPlugin([
-      { from: 'css/main.css', to: "css/main.css" },
-      { from: 'css/pure-min.css', to: "css/pure-min.css" }
-    ]),
-    new webpack.EnvironmentPlugin(["TFL_APP_ID", "TFL_APP_KEY"])
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: "css/main.css", to: "css/main.css" },
+        { from: "css/pure-min.css", to: "css/pure-min.css" },
+      ],
+    }),
+    new webpack.EnvironmentPlugin(["TFL_APP_ID", "TFL_APP_KEY"]),
   ],
-  mode: "production"
-};
+  devServer: {
+    static: false,
+  },
+  mode: argv.mode || "production",
+});

@@ -2,29 +2,26 @@
   "name": "bus-countdown",
   "version": "0.0.1",
   "description": "Bus Countdown",
-  "main": "webpack.config.js",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
-    "ace-css": "^1.1.0",
-    "dotenv": "^6.2.0",
-    "elm": "^0.19.0-bugfix2",
-    "elm-format": "^0.8.1",
-    "font-awesome": "^4.7.0",
-    "signalr": "^2.2.1"
+    "jquery": "^3.7.1",
+    "signalr": "^2.4.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.2.0",
-    "@babel/preset-env": "^7.2.0",
-    "babel-loader": "^8.0.4",
-    "copy-webpack-plugin": "^4.0.1",
-    "css-loader": "^2.0.0",
-    "elm-webpack-loader": "^5.0.0",
-    "file-loader": "^2.0.0",
-    "style-loader": "^0.23.1",
-    "url-loader": "^1.1.2",
-    "webpack": "^4.27.1",
-    "webpack-cli": "^3.1.2",
-    "webpack-dev-middleware": "^3.4.0",
-    "webpack-dev-server": "^3.1.11"
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "babel-loader": "^9.2.1",
+    "copy-webpack-plugin": "^12.0.2",
+    "dotenv": "^16.4.7",
+    "elm": "0.19.1-6",
+    "elm-format": "^0.8.7",
+    "elm-webpack-loader": "^8.0.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.0"
   },
   "babel": {
     "presets": [
@@ -32,10 +29,17 @@
     ]
   },
   "scripts": {
-    "build": "webpack -p",
-    "watch": "webpack --watch",
-    "dev": "webpack-dev-server --port 3000"
+    "build": "webpack --mode production",
+    "watch": "webpack --watch --mode development",
+    "dev": "webpack serve --port 3000 --mode development"
   },
   "author": "tjmwey@gmail.com",
-  "license": "ISC"
+  "license": "ISC",
+  "resolutions": {
+    "cross-spawn": "^6.0.7",
+    "serialize-javascript": "^7.1.3",
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.2",
+    "jquery": "^3.7.1"
+  }
 }
